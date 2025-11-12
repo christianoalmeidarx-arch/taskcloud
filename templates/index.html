@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskCloud • Lista de Tarefas</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header>
+    <h1 id="app-title">TaskCloud</h1>
+    <nav aria-label="Navegação principal">
+      <a href="/" aria-current="page">Tarefas</a>
+      <a href="/stats">Estatísticas</a>
+      <a href="https://github.com/" target="_blank" rel="noopener">Repositório</a>
+    </nav>
+  </header>
+
+  <main>
+    <section aria-labelledby="add-task-title">
+      <h2 id="add-task-title">Adicionar tarefa</h2>
+      <form id="task-form" aria-describedby="task-help">
+        <div class="field">
+          <label for="title">Título</label>
+          <input id="title" name="title" required aria-required="true" />
+        </div>
+        <div class="field">
+          <label for="description">Descrição</label>
+          <textarea id="description" name="description" rows="2"></textarea>
+        </div>
+        <button id="add-btn" type="submit">Adicionar</button>
+        <p id="task-help">Preencha o título e pressione Enter para adicionar.</p>
+      </form>
+      <div role="status" aria-live="polite" id="status-region"></div>
+    </section>
+
+    <section aria-labelledby="list-title">
+      <h2 id="list-title">Minhas tarefas</h2>
+      <ul id="task-list"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <small>Feito com ♥ • Acessível por teclado e leitores de tela</small>
+  </footer>
+
+  <script src="/static/script.js" defer></script>
+</body>
+</html>

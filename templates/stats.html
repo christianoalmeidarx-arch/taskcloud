@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskCloud • Estatísticas</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Estatísticas</h1>
+    <nav aria-label="Navegação principal">
+      <a href="/">Tarefas</a>
+      <a href="/stats" aria-current="page">Estatísticas</a>
+    </nav>
+  </header>
+
+  <main>
+    <section aria-labelledby="kpis">
+      <h2 id="kpis">Indicadores</h2>
+      <div class="kpis" id="kpi-cards">
+        <!-- Populado via JS -->
+      </div>
+    </section>
+
+    <section aria-labelledby="chart-title">
+      <h2 id="chart-title">Tarefas Concluídas x Pendentes</h2>
+      <canvas id="tasksChart" width="400" height="300"></canvas>
+    </section>
+  </main>
+
+  <footer>
+    <small>Fonte: /api/stats</small>
+  </footer>
+
+  <script defer>
+    async function loadStats() {
+      const res = await fetch('/api/stats');
+      const data = await res.json();
+
+      // KPIs
+      const cards = document.getElementById('kpi-cards');
+      cards.innerHTML = `
+        <div class="card" tabindex="0"><strong>Total</strong><span>${data.total}</span></div>
+        <div class="card" tabindex="0"><strong>Concluídas</strong><span>${data.completed}</span></div>
+        <div class="card" tabindex="0"><strong>Pendentes</strong><span>${data.pending}</span></div>
+        <div class="card" tabindex="0"><strong>Média p/ concluir (h)</strong><span>${data.avg_completion_hours ? data.avg_completion_hours.toFixed(2) : '—'}</span></div>
+      `;
+
+      // Chart
+      const ctx = document.getElementById('tasksChart').getContext('2d');
+      // eslint-disable-next-line no-undef
+      new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Concluídas', 'Pendentes'],
+          datasets: [{
+            data: [data.completed, data.pending]
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: { position: 'bottom' },
+            title: { display: false }
+          }
+        }
+      });
+    }
+    window.addEventListener('DOMContentLoaded', loadStats);
+  </script>
+</body>
+</html>

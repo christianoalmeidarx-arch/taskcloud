@@ -1,0 +1,23 @@
+
+### Listar tarefas
+GET http://localhost:5000/api/tasks
+
+### Criar tarefas
+POST http://localhost:5000/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Estudar Engenharia de Computação",
+  "description": "Revisar POO e Redes"
+}
+
+### Concluir tarefa
+PUT http://localhost:5000/api/tasks/1
+Content-Type: application/json
+
+{
+  "completed": true
+}
+
+### Deletar tarefa
+DELETE http://localhost:5000/api/tasks/1
